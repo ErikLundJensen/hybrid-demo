@@ -1,0 +1,17 @@
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: external-demo-app
+spec:
+  hosts:
+  - demo-app.eu.lund.ai
+  location: MESH_EXTERNAL
+  ports:
+  - number: 80
+    name: http
+    protocol: HTTP
+  resolution: DNS
+  endpoints:
+  - address: "somewhere.eu-west-1.elb.amazonaws.com"
+    ports:
+      http: 80

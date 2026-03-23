@@ -1,0 +1,17 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: demo-app
+spec:
+  hosts:
+  - "demo-app.lund.ai"
+  gateways:
+  - demo-gateway
+  http:
+  - route:
+    - destination:
+        host: demo-app.demo.svc.cluster.local
+      weight: 100
+    - destination:
+        host: demo-app.eu.lund.ai
+      weight: 0
